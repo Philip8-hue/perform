@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Temmys Scent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Archivo:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1612;
+            --secondary: #d4af37;
+            --accent: #8b7355;
+            --light: #f8f6f1;
+            --mid: #e8e4dc;
+            --text: #2c2620;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Archivo', sans-serif;
+            color: var(--text);
+            background: var(--light);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(248, 246, 241, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--mid);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: var(--primary);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: var(--primary);
+            color: var(--light);
+        }
+
+        /* Main Content */
+        .checkout-container {
+            max-width: 1200px;
+            margin: 120px auto 4rem;
+            padding: 0 2rem;
+        }
+
+        .page-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        .checkout-sections {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        .checkout-form, .order-summary {
+            background: white;
+            padding: 2rem;
+            border: 1px solid var(--mid);
+        }
+
+        .section-header {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--mid);
+            color: var(--primary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group select {
+            padding: 0.8rem;
+            border: 1px solid var(--mid);
+            font-family: 'Archivo', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: 2px solid var(--secondary);
+        }
+
+        .form-row.full {
+            margin-top: 2rem;
+        }
+
+        /* Order Summary */
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--mid);
+        }
+
+        .summary-row.total {
+            font-size: 1.3rem;
+            font-weight: 500;
+            border-top: 2px solid var(--primary);
+            border-bottom: none;
+            padding-top: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .place-order-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--primary);
+            color: var(--light);
+            border: none;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1.5rem;
+        }
+
+        .place-order-btn:hover {
+            background: var(--secondary);
+            color: var(--primary);
+        }
+
+        .security-info {
+            text-align: center;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: var(--accent);
+        }
+
+        .security-info svg {
+            width: 16px;
+            height: 16px;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text);
+            color: var(--mid);
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: var(--mid);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(248, 246, 241, 0.1);
+            text-align: center;
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 1024px) {
+            .checkout-sections {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="perfume.html" class="logo">Temmys Scent</a>
+            <a href="cart.html" class="back-btn">
+                <span>←</span> Back to Cart
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Checkout Container -->
+    <div class="checkout-container">
+        <h1 class="page-title">Checkout</h1>
+
+        <div class="checkout-sections">
+            <!-- Checkout Form -->
+            <div class="checkout-form">
+                <h2 class="section-header">Shipping Information</h2>
+                <form id="checkoutForm" onsubmit="handleCheckout(event)">
+                    <h3 style="margin: 1.5rem 0 1rem; color: var(--primary);">Email</h3>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" required placeholder="your@email.com">
+                        </div>
+                    </div>
+
+                    <h3 style="margin: 1.5rem 0 1rem; color: var(--primary);">Shipping Address</h3>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" required placeholder="John Doe">
+                        </div>
+                    </div>
+
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>Street Address</label>
+                            <input type="text" required placeholder="123 Main St">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" required placeholder="New York">
+                        </div>
+                        <div class="form-group">
+                            <label>State / Province</label>
+                            <input type="text" required placeholder="NY">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Postal Code</label>
+                            <input type="text" required placeholder="10001">
+                        </div>
+                        <div class="form-group">
+                            <label>Country</label>
+                            <select required>
+                                <option value="">Select Country</option>
+                                <option value="US">United States</option>
+                                <option value="CA">Canada</option>
+                                <option value="UK">United Kingdom</option>
+                                <option value="AU">Australia</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <h3 style="margin: 1.5rem 0 1rem; color: var(--primary);">Payment Information</h3>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>Card Number</label>
+                            <input type="text" required placeholder="1234 5678 9012 3456" maxlength="19">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Expiration Date</label>
+                            <input type="text" required placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="text" required placeholder="123" maxlength="4">
+                        </div>
+                    </div>
+
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <input type="checkbox" id="sameAddress" checked>
+                            <label for="sameAddress" style="display: inline; margin-left: 0.5rem;">Billing address is same as shipping</label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="order-summary">
+                <h2 class="section-header">Order Summary</h2>
+                <div id="summaryContent">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="checkoutSubtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span id="checkoutShipping">Free</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax:</span>
+                        <span id="checkoutTax">$0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="checkoutTotal">$0.00</span>
+                    </div>
+                </div>
+                <button class="place-order-btn" onclick="handleCheckout(event)">Place Order</button>
+                <div class="security-info">
+                    🔒 Your payment information is secure and encrypted.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="perfume.html">All Fragrances</a></li>
+                    <li><a href="perfume.html">New Arrivals</a></li>
+                    <li><a href="perfume.html">Best Sellers</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Care</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Account</h4>
+                <ul>
+                    <li><a href="account.html">My Account</a></li>
+                    <li><a href="account.html">Orders</a></li>
+                    <li><a href="wishlist.html">Wishlist</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Temmys Scent All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentUser = null;
+        let cartItems = [];
+
+        async function checkAuthAndLoad() {
+            try {
+                const res = await fetch('/api/auth/status');
+                const data = await res.json();
+                
+                if (!data.loggedIn) {
+                    alert('Please log in before checking out.');
+                    window.location.href = 'account.html?redirect=checkout.html';
+                    return;
+                }
+                
+                currentUser = data.user;
+                // Pre-fill email and name if available
+                document.querySelector('#checkoutForm input[type="email"]').value = currentUser.email || '';
+                document.querySelector('#checkoutForm input[placeholder="John Doe"]').value = currentUser.name || '';
+                
+                await loadCheckoutSummary();
+            } catch (err) {
+                console.error(err);
+                alert('Session expired. Please log in again.');
+                window.location.href = 'account.html?redirect=checkout.html';
+            }
+        }
+
+        async function loadCheckoutSummary() {
+            try {
+                const res = await fetch('/api/cart');
+                if (!res.ok) throw new Error();
+                
+                cartItems = await res.json();
+                
+                if (cartItems.length === 0) {
+                    alert('Your cart is empty!');
+                    window.location.href = 'cart.html';
+                    return;
+                }
+
+                let subtotal = 0;
+                cartItems.forEach(item => {
+                    subtotal += item.price * item.quantity;
+                });
+
+                const shipping = subtotal > 100 ? 0 : 15;
+                const shippingText = shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`;
+                const tax = subtotal * 0.08;
+                const total = subtotal + shipping + tax;
+
+                document.getElementById('checkoutSubtotal').textContent = '$' + subtotal.toFixed(2);
+                document.getElementById('checkoutShipping').textContent = shippingText;
+                document.getElementById('checkoutTax').textContent = '$' + tax.toFixed(2);
+                document.getElementById('checkoutTotal').textContent = '$' + total.toFixed(2);
+            } catch (err) {
+                alert('Failed to load cart summary');
+                window.location.href = 'cart.html';
+            }
+        }
+
+        async function handleCheckout(event) {
+            event.preventDefault();
+            
+            // Validate checkoutForm fields
+            const form = document.getElementById('checkoutForm');
+            if (!form.reportValidity()) {
+                return;
+            }
+            
+            const fullName = document.querySelector('#checkoutForm input[placeholder="John Doe"]').value;
+            const street = document.querySelector('#checkoutForm input[placeholder="123 Main St"]').value;
+            const city = document.querySelector('#checkoutForm input[placeholder="New York"]').value;
+            const state = document.querySelector('#checkoutForm input[placeholder="NY"]').value;
+            const zip = document.querySelector('#checkoutForm input[placeholder="10001"]').value;
+            const country = document.querySelector('#checkoutForm select').value;
+            
+            const shippingAddress = `${fullName}, ${street}, ${city}, ${state} ${zip}, ${country}`;
+
+            try {
+                const res = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ shippingAddress })
+                });
+                
+                const data = await res.json();
+                
+                if (res.ok) {
+                    alert('Order placed successfully! You will be redirected to your order history.');
+                    // Clear local storage cart just in case
+                    localStorage.setItem('cartItems', '[]');
+                    localStorage.setItem('cartCount', '0');
+                    
+                    window.location.href = 'account.html#orders';
+                } else {
+                    alert(data.error || 'Failed to place order.');
+                }
+            } catch (err) {
+                alert('Failed to connect to server');
+            }
+        }
+
+        window.addEventListener('load', checkAuthAndLoad);
+    </script>
+<!-- SHARED ENHANCED FEATURES FOR ALL PAGES -->
+
+<!-- Enhanced Navigation CSS -->
+<style>
+    /* Mobile Menu */
+    .mobile-menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--text);
+    }
+
+    .mobile-menu {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100%;
+        background: var(--light);
+        z-index: 9999;
+        transition: left 0.3s ease;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    }
+
+    .mobile-menu.active {
+        left: 0;
+    }
+
+    .mobile-menu-header {
+        padding: 2rem;
+        border-bottom: 1px solid var(--mid);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .mobile-menu-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--text);
+    }
+
+    .mobile-menu-links {
+        list-style: none;
+        padding: 1rem 0;
+    }
+
+    .mobile-menu-links li {
+        border-bottom: 1px solid var(--mid);
+    }
+
+    .mobile-menu-links a {
+        display: block;
+        padding: 1rem 2rem;
+        color: var(--text);
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+
+    .mobile-menu-links a:hover {
+        background: var(--mid);
+        padding-left: 2.5rem;
+    }
+
+    .mobile-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(26, 22, 18, 0.5);
+        z-index: 9998;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s;
+    }
+
+    .mobile-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Cart Badge */
+    .cart-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: var(--secondary);
+        color: var(--primary);
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        font-size: 0.7rem;
+        font-weight: bold;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    /* Account Dropdown */
+    .account-dropdown {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        margin-top: 1rem;
+        background: var(--light);
+        border: 1px solid var(--mid);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        min-width: 200px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s;
+        z-index: 1001;
+    }
+
+    .account-dropdown.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .account-dropdown a {
+        display: block;
+        padding: 1rem 1.5rem;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: all 0.3s;
+        border-bottom: 1px solid var(--mid);
+    }
+
+    .account-dropdown a:last-child {
+        border-bottom: none;
+    }
+
+    .account-dropdown a:hover {
+        background: var(--mid);
+        color: var(--secondary);
+        padding-left: 2rem;
+    }
+
+    /* Scroll to Top Button */
+    .scroll-to-top {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        width: 50px;
+        height: 50px;
+        background: var(--primary);
+        color: var(--light);
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s;
+        z-index: 999;
+    }
+
+    .scroll-to-top.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .scroll-to-top:hover {
+        background: var(--secondary);
+        color: var(--primary);
+        transform: translateY(-5px);
+    }
+
+    .scroll-to-top svg {
+        width: 24px;
+        height: 24px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+    }
+
+    /* Toast Notifications */
+    .toast-container {
+        position: fixed;
+        top: 100px;
+        right: 2rem;
+        z-index: 9998;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .toast {
+        background: var(--primary);
+        color: var(--light);
+        padding: 1rem 1.5rem;
+        border-radius: 4px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        min-width: 300px;
+        animation: slideInRight 0.3s ease, slideOutRight 0.3s ease 2.7s;
+    }
+
+    .toast.success {
+        background: #2d5f2e;
+    }
+
+    .toast.error {
+        background: #c44;
+    }
+
+    @keyframes slideInRight {
+        from {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideOutRight {
+        from {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+    }
+
+    /* Fade in animations */
+    .fade-in-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+        .mobile-menu-toggle {
+            display: block;
+        }
+
+        .nav-links {
+            display: none;
+        }
+
+        .toast {
+            min-width: 250px;
+        }
+
+        .toast-container {
+            right: 1rem;
+            left: 1rem;
+        }
+    }
+</style>
+
+<!-- Enhanced Navigation & Features JavaScript -->
+<script>
+    // ==================== CART FUNCTIONALITY ====================
+    function updateCartBadge() {
+        const cartCount = parseInt(localStorage.getItem('cartCount') || '0');
+        const badge = document.getElementById('cartBadge');
+        if (badge) {
+            badge.textContent = cartCount;
+            badge.style.display = cartCount > 0 ? 'flex' : 'none';
+        }
+    }
+
+    // ==================== MOBILE MENU ====================
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuClose = document.getElementById('mobileMenuClose');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+
+    if (mobileMenuToggle) {
+        mobileMenuToggle.addEventListener('click', function() {
+            mobileMenu.classList.add('active');
+            mobileOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+    }
+
+    if (mobileMenuClose) {
+        mobileMenuClose.addEventListener('click', function() {
+            mobileMenu.classList.remove('active');
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+    }
+
+    if (mobileOverlay) {
+        mobileOverlay.addEventListener('click', function() {
+            mobileMenu.classList.remove('active');
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+    }
+
+    // Close mobile menu when clicking links
+    document.querySelectorAll('.mobile-menu-links a').forEach(link => {
+        link.addEventListener('click', function() {
+            mobileMenu.classList.remove('active');
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+    });
+
+    // ==================== ACCOUNT DROPDOWN ====================
+    const accountBtn = document.getElementById('accountBtn');
+    const accountDropdown = document.getElementById('accountDropdown');
+
+    if (accountBtn && accountDropdown) {
+        accountBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            accountDropdown.classList.toggle('active');
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!accountBtn.contains(e.target) && !accountDropdown.contains(e.target)) {
+                accountDropdown.classList.remove('active');
+            }
+        });
+
+        accountDropdown.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+    }
+
+    // ==================== SCROLL TO TOP ====================
+    const scrollToTopBtn = document.getElementById('scrollToTop');
+
+    window.addEventListener('scroll', function() {
+        if (scrollToTopBtn) {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('visible');
+            } else {
+                scrollToTopBtn.classList.remove('visible');
+            }
+        }
+    });
+
+    if (scrollToTopBtn) {
+        scrollToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+
+    // ==================== TOAST NOTIFICATIONS ====================
+    function showToast(message, type = 'success') {
+        const toastContainer = document.getElementById('toastContainer');
+        if (!toastContainer) return;
+
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.textContent = message;
+        toastContainer.appendChild(toast);
+
+        setTimeout(() => {
+            toast.remove();
+        }, 3000);
+    }
+
+    // ==================== SCROLL ANIMATIONS ====================
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in-up').forEach(el => {
+        observer.observe(el);
+    });
+
+    // ==================== SMOOTH SCROLLING ====================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                if (accountDropdown) accountDropdown.classList.remove('active');
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // ==================== INITIALIZE ====================
+    document.addEventListener('DOMContentLoaded', function() {
+        updateCartBadge();
+    });
+
+    console.log('✅ Temmys Scent enhanced features loaded!');
+</script>
+
+</body>
+</html>

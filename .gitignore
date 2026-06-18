@@ -1,0 +1,13 @@
+# Node.js dependencies
+node_modules/
+
+# Local database file
+database.db
+database.db-journal
+
+# Environment config
+.env
+
+# System files
+.DS_Store
+Thumbs.db

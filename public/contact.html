@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Temmys Scent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Archivo:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1612;
+            --secondary: #d4af37;
+            --accent: #8b7355;
+            --light: #f8f6f1;
+            --mid: #e8e4dc;
+            --text: #2c2620;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Archivo', sans-serif;
+            color: var(--text);
+            background: var(--light);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(248, 246, 241, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--mid);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: var(--primary);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: var(--primary);
+            color: var(--light);
+        }
+
+        .content-container {
+            max-width: 1000px;
+            margin: 120px auto 4rem;
+            padding: 0 2rem;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 2rem;
+            border: 1px solid var(--mid);
+        }
+
+        .contact-card h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .contact-card p {
+            color: var(--accent);
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border: 1px solid var(--mid);
+        }
+
+        .contact-form h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--mid);
+            font-family: 'Archivo', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: 2px solid var(--secondary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: var(--light);
+            border: none;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--secondary);
+            color: var(--primary);
+        }
+
+        footer {
+            background: var(--text);
+            color: var(--mid);
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+        }
+
+        .footer-section ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: var(--mid);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(248, 246, 241, 0.1);
+            text-align: center;
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="perfume.html" class="logo">Temmys Scent</a>
+            <a href="perfume.html" class="back-btn"><span>←</span> Back</a>
+        </div>
+    </nav>
+
+    <div class="content-container">
+        <h1>Contact Us</h1>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h2>📧 Email</h2>
+                <p>General inquiries:</p>
+                <p><a href="/cdn-cgi/l/email-protection#640c0108080b24011717010a0701050a00070b4a070b09"><span class="__cf_email__" data-cfemail="157d7079797a55706666707b7670747b71767a3b767a78">[email&#160;protected]</span></a></p>
+                <p style="margin-top: 1rem;">Customer support:</p>
+                <p><a href="/cdn-cgi/l/email-protection#80f3f5f0f0eff2f4c0e5f3f3e5eee3e5e1eee4e3efaee3efed"><span class="__cf_email__" data-cfemail="71020401011e030531140202141f1214101f15121e5f121e1c">[email&#160;protected]</span></a></p>
+            </div>
+
+            <div class="contact-card">
+                <h2>☎️ Phone</h2>
+                <p>Monday - Friday: 9 AM - 6 PM (EST)</p>
+                <p><a href="tel:+1555100123">+1 (555) 100-1234</a></p>
+                <p style="margin-top: 1rem;">For urgent matters, call our emergency line:</p>
+                <p><a href="tel:+1555100999">+1 (555) 100-9999</a></p>
+            </div>
+
+            <div class="contact-card">
+                <h2>📍 Address</h2>
+                <p>Temmys Scent</p>
+                <p>123 Fragrance Lane</p>
+                <p>New York, NY 10001</p>
+                <p>United States</p>
+            </div>
+
+            <div class="contact-card">
+                <h2>🕐 Hours</h2>
+                <p><strong>Monday - Friday:</strong> 9 AM - 8 PM</p>
+                <p><strong>Saturday:</strong> 10 AM - 6 PM</p>
+                <p><strong>Sunday:</strong> 11 AM - 5 PM</p>
+                <p style="margin-top: 1rem;"><em>Closed on major holidays</em></p>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <h2>Send us a Message</h2>
+            <form onsubmit="handleContactForm(event)">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>MY PROFILE</h4>
+                <ul>
+                    <li><a href="account.html">My Account</a></li>
+                    <li><a href="account.html">Order History</a></li>
+                    <li><a href="cart.html">My Cart</a></li>
+                    <li><a href="search.html">Advanced Search</a></li>
+                    <li><a href="checkout.html">Checkout</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>INFORMATION</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="delivery.html">Delivery Information</a></li>
+                    <li><a href="fragrance-facts.html">Fragrances Facts</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Temmys Scent All rights reserved.</p>
+        </div>

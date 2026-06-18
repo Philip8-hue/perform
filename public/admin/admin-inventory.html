@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management - Temmys Scent Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Archivo:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1612;
+            --secondary: #d4af37;
+            --accent: #8b7355;
+            --light: #f8f6f1;
+            --mid: #e8e4dc;
+            --text: #2c2620;
+            --success: #2d5f2e;
+            --warning: #f0ad4e;
+            --danger: #c44;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Archivo', sans-serif;
+            color: var(--text);
+            background: var(--light);
+        }
+
+        .admin-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar - Same as dashboard */
+        .admin-sidebar {
+            width: 260px;
+            background: var(--primary);
+            color: var(--light);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 2rem 1.5rem;
+            border-bottom: 1px solid rgba(248, 246, 241, 0.1);
+        }
+
+        .sidebar-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-subtitle {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        .sidebar-menu {
+            padding: 1rem 0;
+        }
+
+        .menu-section {
+            margin-bottom: 2rem;
+        }
+
+        .menu-section-title {
+            padding: 0.5rem 1.5rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.5;
+            font-weight: 600;
+        }
+
+        .menu-item {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--light);
+            text-decoration: none;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 3px solid var(--secondary);
+            padding-left: calc(1.5rem - 3px);
+        }
+
+        .menu-item svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .admin-main {
+            margin-left: 260px;
+            flex: 1;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .admin-header {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .admin-header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--light);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            color: var(--primary);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-small {
+            padding: 0.4rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .content-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--mid);
+        }
+
+        .search-filter-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.7rem 1rem 0.7rem 2.5rem;
+            border: 2px solid var(--mid);
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .search-box svg {
+            position: absolute;
+            left: 0.8rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            stroke: var(--accent);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .filter-select {
+            padding: 0.7rem 1rem;
+            border: 2px solid var(--mid);
+            border-radius: 4px;
+            font-size: 0.9rem;
+            background: white;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table thead {
+            background: var(--mid);
+        }
+
+        .data-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--mid);
+        }
+
+        .data-table tr:hover {
+            background: var(--light);
+        }
+
+        .product-image {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            opacity: 0.3;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        .status-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-badge.active {
+            background: rgba(45, 95, 46, 0.1);
+            color: var(--success);
+        }
+
+        .status-badge.inactive {
+            background: rgba(204, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .status-badge.low-stock {
+            background: rgba(240, 173, 78, 0.1);
+            color: var(--warning);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--mid);
+        }
+
+        .modal-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--accent);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.7rem;
+            border: 2px solid var(--mid);
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-family: 'Archivo', sans-serif;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1001;
+            background: var(--primary);
+            color: var(--light);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .admin-sidebar {
+                transform: translateX(-100%);
+            }
+
+            .admin-sidebar.active {
+                transform: translateX(0);
+            }
+
+            .admin-main {
+                margin-left: 0;
+            }
+
+            .admin-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-filter-bar {
+                flex-direction: column;
+            }
+
+            .data-table {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="mobile-toggle" id="mobileToggle">☰</button>
+
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">TEMMYS SCENT</div>
+                <div class="sidebar-subtitle">Admin Panel</div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <div class="menu-section">
+                    <div class="menu-section-title">Main</div>
+                    <a href="admin-dashboard.html" class="menu-item">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-section-title">Management</div>
+                    <a href="admin-products.html" class="menu-item">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 7H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2z"></path>
+                            <path d="M9 20H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h5v7z"></path>
+                            <path d="M20 20h-5v-9h5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2z"></path>
+                        </svg>
+                        <span>Products</span>
+                    </a>
+                    <a href="admin-orders.html" class="menu-item">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span>Orders</span>
+                    </a>
+                    <a href="admin-customers.html" class="menu-item">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        <span>Customers</span>
+                    </a>
+                    <a href="admin-inventory.html" class="menu-item active">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                        <span>Inventory</span>
+                    </a>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-section-title">Analytics</div>
+                    <a href="admin-reports.html" class="menu-item">
+                        <svg viewBox="0 0 24 24">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                        <span>Reports</span>
+                    </a>
+                    <a href="admin-analytics.html" class="menu-item">
+                        <svg viewBox="0 0 24 24">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                        <span>Analytics</span>
+                    </a>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-section-title">Settings</div>
+                    <a href="admin-settings.html" class="menu-item">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M12 1v6m0 6v6m8.66-13.66l-4.24 4.24m-5.66 5.66l-4.24 4.24M23 12h-6m-6 0H5m13.66 8.66l-4.24-4.24m-5.66-5.66L4.34 4.34"></path>
+                        </svg>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1>Inventory Management</h1>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="openAddProductModal()">
+                        <svg viewBox="0 0 24 24" style="width: 18px; height: 18px;" stroke="currentColor" fill="none" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        Update Stock
+                    </button>
+                </div>
+            </div>
+
+                        <!-- Search and Filters -->
+            <div class="content-section">
+                <div class="search-filter-bar">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <input type="text" placeholder="Search inventory..." id="searchInput">
+                    </div>
+                    <select class="filter-select" id="stockFilter">
+                        <option value="">All Stock Levels</option>
+                        <option value="in-stock">In Stock</option>
+                        <option value="low">Low Stock</option>
+                        <option value="out">Out of Stock</option>
+                    </select>
+                    <select class="filter-select" id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="edp">Eau de Parfum</option>
+                        <option value="edt">Eau de Toilette</option>
+                        <option value="edc">Eau de Cologne</option>
+                        <option value="parfum">Parfum</option>
+                    </select>
+                </div>
+
+                <!-- Inventory Table -->
+                <table class="data-table" id="inventoryTable">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>SKU</th>
+                            <th>Current Stock</th>
+                            <th>Reorder Point</th>
+                            <th>Status</th>
+                            <th>Last Updated</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Midnight Rose</strong></td>
+                            <td>FRAG-001</td>
+                            <td><strong>3</strong></td>
+                            <td>10</td>
+                            <td><span class="status-badge inactive">Low Stock</span></td>
+                            <td>Feb 14, 2026</td>
+                            <td>
+                                <button class="btn btn-success btn-small" onclick="restockProduct(1)">Restock</button>
+                                <button class="btn btn-primary btn-small" onclick="viewHistory(1)">History</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ocean Breeze</strong></td>
+                            <td>FRAG-002</td>
+                            <td><strong>24</strong></td>
+                            <td>10</td>
+                            <td><span class="status-badge active">In Stock</span></td>
+                            <td>Feb 13, 2026</td>
+                            <td>
+                                <button class="btn btn-success btn-small" onclick="restockProduct(2)">Restock</button>
+                                <button class="btn btn-primary btn-small" onclick="viewHistory(2)">History</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Amber Woods</strong></td>
+                            <td>FRAG-003</td>
+                            <td><strong>18</strong></td>
+                            <td>10</td>
+                            <td><span class="status-badge active">In Stock</span></td>
+                            <td>Feb 12, 2026</td>
+                            <td>
+                                <button class="btn btn-success btn-small" onclick="restockProduct(3)">Restock</button>
+                                <button class="btn btn-primary btn-small" onclick="viewHistory(3)">History</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Citrus Bloom</strong></td>
+                            <td>FRAG-004</td>
+                            <td><strong>0</strong></td>
+                            <td>10</td>
+                            <td><span class="status-badge inactive">Out of Stock</span></td>
+                            <td>Feb 10, 2026</td>
+                            <td>
+                                <button class="btn btn-danger btn-small" onclick="restockProduct(4)">Urgent Restock</button>
+                                <button class="btn btn-primary btn-small" onclick="viewHistory(4)">History</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Velvet Musk</strong></td>
+                            <td>FRAG-005</td>
+                            <td><strong>32</strong></td>
+                            <td>10</td>
+                            <td><span class="status-badge active">In Stock</span></td>
+                            <td>Feb 14, 2026</td>
+                            <td>
+                                <button class="btn btn-success btn-small" onclick="restockProduct(5)">Restock</button>
+                                <button class="btn btn-primary btn-small" onclick="viewHistory(5)">History</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Stock Summary -->
+                <div style="margin-top: 2rem; padding: 1.5rem; background: #fff3cd; border-left: 4px solid #ffc107;">
+                    <h3 style="margin-bottom: 1rem; color: var(--primary);">⚠️ Low Stock Alert</h3>
+                    <p><strong>1 product is out of stock</strong> - Citrus Bloom needs immediate restocking</p>
+                    <p><strong>1 product has low stock</strong> - Midnight Rose is below reorder point</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Product</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+
+            <form id="productForm">
+                <div class="form-group">
+                    <label for="productName">Product Name *</label>
+                    <input type="text" id="productName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productSKU">SKU *</label>
+                    <input type="text" id="productSKU" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productCategory">Category *</label>
+                    <select id="productCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="edp">Eau de Parfum</option>
+                        <option value="edt">Eau de Toilette</option>
+                        <option value="edc">Eau de Cologne</option>
+                        <option value="parfum">Parfum</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="productPrice">Price ($) *</label>
+                    <input type="number" id="productPrice" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productStock">Stock Quantity *</label>
+                    <input type="number" id="productStock" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productDescription">Description</label>
+                    <textarea id="productDescription"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="productStatus">Status</label>
+                    <select id="productStatus">
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-danger" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-success">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let allProducts = [];
+        let allOrders = [];
+
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const sidebar = document.getElementById('adminSidebar');
+
+        mobileToggle.addEventListener('click', function() {
+            sidebar.classList.toggle('active');
+        });
+
+        // Toast notification system
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 2rem;
+                background: ${type === 'success' ? '#2d5f2e' : type === 'error' ? '#c44' : '#d4af37'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 4px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Modal system
+        function openModal(title, content) {
+            const modal = document.createElement('div');
+            modal.className = 'custom-modal';
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10000;
+            `;
+            
+            modal.innerHTML = `
+                <div style="background: white; padding: 2rem; border-radius: 8px; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto; box-shadow: 0 4px 20px rgba(0,0,0,0.25);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid #e8e4dc;">
+                        <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #1a1612; margin: 0;">${title}</h2>
+                        <button onclick="this.closest('.custom-modal').remove()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #8b7355;">&times;</button>
+                    </div>
+                    <div style="color: #2c2620;">${content}</div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.remove();
+            });
+        }
+
+        function confirmAction(message, callback) {
+            if (confirm(message)) {
+                callback();
+            }
+        }
+
+        // Fetch inventory data
+        async function loadInventory() {
+            try {
+                // Fetch products
+                const prodRes = await fetch('/api/admin/inventory');
+                if (prodRes.status === 401 || prodRes.status === 403) {
+                    window.location.href = 'admin-login.html?error=unauthorized';
+                    return;
+                }
+                allProducts = await prodRes.json();
+                
+                // Fetch orders to reconstruct history
+                const orderRes = await fetch('/api/admin/orders');
+                if (orderRes.ok) {
+                    allOrders = await orderRes.json();
+                }
+                
+                applyFilters();
+                updateLowStockAlerts();
+            } catch (err) {
+                console.error('Failed to load inventory:', err);
+                showToast('Failed to retrieve inventory data', 'error');
+            }
+        }
+
+        function renderInventory(list) {
+            const tbody = document.querySelector('#inventoryTable tbody');
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--accent); padding: 2rem;">No inventory items found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map(item => {
+                let statusClass = 'active';
+                let statusText = 'In Stock';
+                if (item.stock_quantity === 0) {
+                    statusClass = 'inactive';
+                    statusText = 'Out of Stock';
+                } else if (item.stock_quantity <= 10) {
+                    statusClass = 'low-stock';
+                    statusText = 'Low Stock';
+                }
+
+                // Format a fallback update date
+                const lastUpdated = new Date().toLocaleDateString();
+
+                return `
+                    <tr>
+                        <td><strong>${item.name}</strong></td>
+                        <td>FRAG-00${item.id}</td>
+                        <td><strong>${item.stock_quantity}</strong></td>
+                        <td>10</td>
+                        <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                        <td>${lastUpdated}</td>
+                        <td>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn btn-success btn-small" onclick="restockProduct(${item.id})">Restock</button>
+                                <button class="btn btn-primary btn-small" onclick="viewHistory(${item.id})">History</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateLowStockAlerts() {
+            const outOfStock = allProducts.filter(p => p.stock_quantity === 0);
+            const lowStock = allProducts.filter(p => p.stock_quantity > 0 && p.stock_quantity <= 10);
+            
+            const alertBox = document.querySelector('.content-section > div[style*="background: #fff3cd"]');
+            if (alertBox) {
+                if (outOfStock.length === 0 && lowStock.length === 0) {
+                    alertBox.style.background = '#d4edda';
+                    alertBox.style.borderLeft = '4px solid #28a745';
+                    alertBox.innerHTML = `
+                        <h3 style="margin-bottom: 0.5rem; color: #155724;">✅ Stock Levels Healthy</h3>
+                        <p style="color: #155724; margin: 0;">All luxury perfumes are sufficiently stocked and above their reorder points.</p>
+                    `;
+                } else {
+                    alertBox.style.background = '#fff3cd';
+                    alertBox.style.borderLeft = '4px solid #ffc107';
+                    let html = `<h3 style="margin-bottom: 1rem; color: var(--primary);">⚠️ Stock Warning Alert</h3>`;
+                    if (outOfStock.length > 0) {
+                        html += `<p><strong>${outOfStock.length} product(s) out of stock</strong> - ${outOfStock.map(p => p.name).join(', ')} require urgent restock.</p>`;
+                    }
+                    if (lowStock.length > 0) {
+                        html += `<p><strong>${lowStock.length} product(s) low in stock</strong> - ${lowStock.map(p => p.name).join(', ')} are below the reorder point.</p>`;
+                    }
+                    alertBox.innerHTML = html;
+                }
+            }
+        }
+
+        async function restockProduct(id) {
+            try {
+                const res = await fetch(`/api/products/${id}`);
+                const product = await res.json();
+                
+                const form = `
+                    <form onsubmit="saveRestock(event, ${product.id})">
+                        <p style="margin-bottom: 1.5rem; line-height: 1.6;">Replenish inventory stock for <strong>${product.name}</strong>.</p>
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Current Inventory Stock:</label>
+                            <input type="text" value="${product.stock_quantity} units" readonly style="width: 100%; padding: 0.7rem; border: 2px solid #e8e4dc; border-radius: 4px; background: #f8f6f1; color: #8b7355;">
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Restock Quantity (Units):</label>
+                            <input type="number" name="addedQty" min="1" placeholder="e.g. 25" required style="width: 100%; padding: 0.7rem; border: 2px solid #e8e4dc; border-radius: 4px;">
+                        </div>
+                        <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1.5rem;">
+                            <button type="button" onclick="this.closest('.custom-modal').remove()" style="padding: 0.7rem 1.5rem; background: #c44; color: white; border: none; cursor: pointer; border-radius: 4px;">Cancel</button>
+                            <button type="submit" style="padding: 0.7rem 1.5rem; background: #2d5f2e; color: white; border: none; cursor: pointer; border-radius: 4px;">Update Stock</button>
+                        </div>
+                    </form>
+                `;
+                openModal(`Restock: ${product.name}`, form);
+            } catch (err) {
+                showToast('Failed to load product details', 'error');
+            }
+        }
+
+        async function saveRestock(event, id) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const addedQty = parseInt(formData.get('addedQty'));
+            
+            try {
+                // Fetch current product details to compile update
+                const pRes = await fetch(`/api/products/${id}`);
+                const product = await pRes.json();
+                
+                // Add addedQty to stock
+                product.stock_quantity += addedQty;
+                
+                // Submit update
+                const updateRes = await fetch(`/api/products/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(product)
+                });
+                
+                if (updateRes.ok) {
+                    showToast('Product inventory restocked successfully!', 'success');
+                    document.querySelector('.custom-modal').remove();
+                    loadInventory();
+                } else {
+                    const data = await updateRes.json();
+                    showToast(data.error || 'Failed to update inventory', 'error');
+                }
+            } catch (err) {
+                showToast('Connection error', 'error');
+            }
+        }
+
+        function viewHistory(id) {
+            const product = allProducts.find(p => p.id === id);
+            if (!product) return;
+
+            // Reconstruct history using actual orders containing this product
+            const movements = [];
+            
+            allOrders.forEach(order => {
+                const item = order.items ? order.items.find(oi => oi.product_id === id) : null;
+                if (item) {
+                    movements.push({
+                        date: new Date(order.created_at),
+                        text: `Stock decreased: -${item.quantity} unit(s) (Order #ORD-${order.id})`
+                    });
+                }
+            });
+
+            // Add an initial stock setup movement
+            movements.push({
+                date: product.created_at ? new Date(product.created_at) : new Date(Date.now() - 1000 * 60 * 60 * 24 * 7),
+                text: 'Initial stock added: Setup database quantity'
+            });
+
+            // Sort movements chronologically (most recent first)
+            movements.sort((a, b) => b.date - a.date);
+
+            const historyHtml = movements.map(m => `
+                <div style="background: #f8f6f1; padding: 1rem; border-radius: 4px; margin-bottom: 0.5rem; line-height: 1.6;">
+                    <p><strong>${m.date.toLocaleString()}</strong></p>
+                    <p>${m.text}</p>
+                </div>
+            `).join('');
+
+            const historyContent = `
+                <div>
+                    <h3 style="margin-bottom: 1rem; color: #1a1612; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem;">Stock Movement History</h3>
+                    <div style="max-height: 50vh; overflow-y: auto; padding-right: 0.5rem;">
+                        ${historyHtml}
+                    </div>
+                    <div style="margin-top: 1.5rem; text-align: right;">
+                        <button onclick="this.closest('.custom-modal').remove()" style="padding: 0.7rem 2rem; background: #8b7355; color: white; border: none; cursor: pointer; border-radius: 4px; font-weight: 500;">Close</button>
+                    </div>
+                </div>
+            `;
+            openModal(`Stock History: ${product.name}`, historyContent);
+        }
+
+        // Apply search and filter criteria
+        function applyFilters() {
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase();
+            const stockFilter = document.getElementById('stockFilter').value;
+            const categoryFilter = document.getElementById('categoryFilter').value;
+
+            let filtered = allProducts.filter(item => {
+                const name = item.name.toLowerCase();
+                const category = item.category.toLowerCase();
+                
+                const matchesSearch = name.includes(searchQuery) || category.includes(searchQuery);
+                
+                let matchesStock = true;
+                if (stockFilter === 'in-stock') {
+                    matchesStock = item.stock_quantity > 10;
+                } else if (stockFilter === 'low') {
+                    matchesStock = item.stock_quantity > 0 && item.stock_quantity <= 10;
+                } else if (stockFilter === 'out') {
+                    matchesStock = item.stock_quantity === 0;
+                }
+                
+                let matchesCategory = true;
+                if (categoryFilter !== "") {
+                    // Match mapping (e.g. edp -> Eau de Parfum)
+                    const mapping = {
+                        'edp': 'eau de parfum',
+                        'edt': 'eau de toilette',
+                        'edc': 'eau de cologne',
+                        'parfum': 'parfum'
+                    };
+                    matchesCategory = category === (mapping[categoryFilter] || categoryFilter);
+                }
+                
+                return matchesSearch && matchesStock && matchesCategory;
+            });
+
+            renderInventory(filtered);
+        }
+
+        // Filter event listeners
+        document.getElementById('searchInput').addEventListener('input', applyFilters);
+        document.getElementById('stockFilter').addEventListener('change', applyFilters);
+        document.getElementById('categoryFilter').addEventListener('change', applyFilters);
+
+        // Initialize loading
+        window.addEventListener('load', loadInventory);
+    </script>
+</body>
+</html>

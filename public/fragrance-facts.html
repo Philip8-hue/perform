@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fragrance Facts - Temmys Scent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Archivo:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1612;
+            --secondary: #d4af37;
+            --accent: #8b7355;
+            --light: #f8f6f1;
+            --mid: #e8e4dc;
+            --text: #2c2620;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Archivo', sans-serif;
+            color: var(--text);
+            background: var(--light);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(248, 246, 241, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--mid);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: var(--primary);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: var(--primary);
+            color: var(--light);
+        }
+
+        .content-container {
+            max-width: 1000px;
+            margin: 120px auto 4rem;
+            padding: 0 2rem;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            margin: 2rem 0 1rem;
+            color: var(--primary);
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .info-box {
+            background: white;
+            padding: 2rem;
+            border-left: 4px solid var(--secondary);
+            margin-bottom: 2rem;
+        }
+
+        .info-box strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+            background: white;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--mid);
+        }
+
+        th {
+            background: var(--mid);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: var(--light);
+        }
+
+        footer {
+            background: var(--text);
+            color: var(--mid);
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+        }
+
+        .footer-section ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: var(--mid);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(248, 246, 241, 0.1);
+            text-align: center;
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="perfume.html" class="logo">Temmys Scent</a>
+            <a href="perfume.html" class="back-btn"><span>←</span> Back</a>
+        </div>
+    </nav>
+
+    <div class="content-container">
+        <h1>Fragrance Facts</h1>
+
+        <h2>Understanding Fragrance Types</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Concentration</th>
+                    <th>Longevity</th>
+                    <th>Best For</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Eau de Parfum (EDP)</strong></td>
+                    <td>15-20% fragrance oil</td>
+                    <td>5-8 hours</td>
+                    <td>Evening & special occasions</td>
+                </tr>
+                <tr>
+                    <td><strong>Eau de Toilette (EDT)</strong></td>
+                    <td>5-15% fragrance oil</td>
+                    <td>3-5 hours</td>
+                    <td>Daily wear & office</td>
+                </tr>
+                <tr>
+                    <td><strong>Eau de Cologne</strong></td>
+                    <td>2-5% fragrance oil</td>
+                    <td>2-3 hours</td>
+                    <td>Light, fresh scents</td>
+                </tr>
+                <tr>
+                    <td><strong>Parfum (Pure Perfume)</strong></td>
+                    <td>20-30% fragrance oil</td>
+                    <td>8+ hours</td>
+                    <td>Luxury, long-lasting</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Fragrance Families</h2>
+        <div class="info-box">
+            <p><strong>Floral:</strong> Sweet and romantic, featuring notes like rose, jasmine, and peony. Perfect for those who love classic femininity.</p>
+            <p><strong>Oriental:</strong> Rich, sensual, and warm with amber, vanilla, and musk. Ideal for evening wear and special occasions.</p>
+            <p><strong>Fresh/Citrus:</strong> Bright, zesty, and energizing. Great for everyday wear and warm weather.</p>
+            <p><strong>Woody:</strong> Earthy and sophisticated with sandalwood, cedar, and vetiver. Perfect for creating a powerful presence.</p>
+            <p><strong>Chypre:</strong> Elegant and timeless, combining floral and woody notes. A classic choice for refined tastes.</p>
+        </div>
+
+        <h2>How to Apply Fragrance</h2>
+        <div class="info-box">
+            <p><strong>Pulse Points:</strong> Apply to areas where blood vessels are close to the skin's surface: wrists, inner elbows, behind ears, and neck. These areas emit natural heat, which helps release the fragrance.</p>
+            <p><strong>Application Tips:</strong></p>
+            <ul>
+                <li>Apply on clean, moisturized skin for better longevity</li>
+                <li>Don't rub wrists together—this breaks fragrance molecules</li>
+                <li>Layer with unscented lotion for longer wear</li>
+                <li>Store in a cool, dark place away from direct sunlight</li>
+                <li>One spray is usually enough for EDT; two for EDP</li>
+            </ul>
+        </div>
+
+        <h2>Making Your Fragrance Last Longer</h2>
+        <div class="info-box">
+            <p><strong>Layering:</strong> Use complementary scented body lotion before applying fragrance to extend longevity.</p>
+            <p><strong>Moisturize:</strong> Fragrance lasts longer on well-hydrated skin. Apply lotion before applying fragrance.</p>
+            <p><strong>Storage:</strong> Keep fragrances in a cool, dry place at room temperature. Avoid bathroom humidity and direct sunlight.</p>
+            <p><strong>Hair Care:</strong> A light mist in your hair can help fragrance last throughout the day.</p>
+        </div>
+
+        <h2>Fragrance Notes Explained</h2>
+        <div class="info-box">
+            <p><strong>Top Notes:</strong> The first impression, lasting 5-15 minutes. Usually light and citrusy.</p>
+            <p><strong>Heart Notes:</strong> The main character of the fragrance, lasting 3-8 hours. Usually floral or spicy.</p>
+            <p><strong>Base Notes:</strong> The foundation, lasting 5+ hours. Usually warm, woody, or musky.</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>MY PROFILE</h4>
+                <ul>
+                    <li><a href="account.html">My Account</a></li>
+                    <li><a href="account.html">Order History</a></li>
+                    <li><a href="cart.html">My Cart</a></li>
+                    <li><a href="search.html">Advanced Search</a></li>
+                    <li><a href="checkout.html">Checkout</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>INFORMATION</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="delivery.html">Delivery Information</a></li>
+                    <li><a href="fragrance-facts.html">Fragrances Facts</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Temmys Scent All rights reserved.</p>
+        </div>
+    </footer>
+<!-- SHARED ENHANCED FEATURES FOR ALL PAGES -->
+
+<!-- Enhanced Navigation CSS -->
+<style>
+    /* Mobile Menu */
+    .mobile-menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--text);
+    }
+
+    .mobile-menu {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100%;
+        background: var(--light);
+        z-index: 9999;
+        transition: left 0.3s ease;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    }
+
+    .mobile-menu.active {
+        left: 0;
+    }
+
+    .mobile-menu-header {
+        padding: 2rem;
+        border-bottom: 1px solid var(--mid);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .mobile-menu-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--text);
+    }
+
+    .mobile-menu-links {
+        list-style: none;
+        padding: 1rem 0;
+    }
+
+    .mobile-menu-links li {
+        border-bottom: 1px solid var(--mid);
+    }
+
+    .mobile-menu-links a {
+        display: block;
+        padding: 1rem 2rem;
+        color: var(--text);
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+
+    .mobile-menu-links a:hover {
+        background: var(--mid);
+        padding-left: 2.5rem;
+    }
+
+    .mobile-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(26, 22, 18, 0.5);
+        z-index: 9998;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s;
+    }
+
+    .mobile-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Cart Badge */
+    .cart-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: var(--secondary);
+        color: var(--primary);
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        font-size: 0.7rem;
+        font-weight: bold;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    /* Account Dropdown */
+    .account-dropdown {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        margin-top: 1rem;
+        background: var(--light);
+        border: 1px solid var(--mid);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        min-width: 200px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s;
+        z-index: 1001;
+    }
+
+    .account-dropdown.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .account-dropdown a {
+        display: block;
+        padding: 1rem 1.5rem;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: all 0.3s;
+        border-bottom: 1px solid var(--mid);
+    }
+
+    .account-dropdown a:last-child {
+        border-bottom: none;
+    }
+
+    .account-dropdown a:hover {
+        background: var(--mid);
+        color: var(--secondary);
+        padding-left: 2rem;
+    }
+
+    /* Scroll to Top Button */
+    .scroll-to-top {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        width: 50px;
+        height: 50px;
+        background: var(--primary);
+        color: var(--light);
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s;
+        z-index: 999;
+    }
+
+    .scroll-to-top.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .scroll-to-top:hover {
+        background: var(--secondary);
+        color: var(--primary);
+        transform: translateY(-5px);
+    }
+
+    .scroll-to-top svg {
+        width: 24px;
+        height: 24px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+    }
+
+    /* Toast Notifications */
+    .toast-container {
+        position: fixed;
+        top: 100px;
+        right: 2rem;
+        z-index: 9998;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .toast {
+        background: var(--primary);
+        color: var(--light);
+        padding: 1rem 1.5rem;
+        border-radius: 4px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        min-width: 300px;
+        animation: slideInRight 0.3s ease, slideOutRight 0.3s ease 2.7s;
+    }
+
+    .toast.success {
+        background: #2d5f2e;
+    }
+
+    .toast.error {
+        background: #c44;
+    }
+
+    @keyframes slideInRight {
+        from {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideOutRight {
+        from {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+    }
+
+    /* Fade in animations */
+    .fade-in-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+        .mobile-menu-toggle {
+            display: block;
+        }
+
+        .nav-links {
+            display: none;
+        }
+
+        .toast {
+            min-width: 250px;
+        }
+
+        .toast-container {
+            right: 1rem;
+            left: 1rem;
+        }
+    }
+</style>
+
+<!-- Enhanced Navigation & Features JavaScript -->
+<script>
+    // ==================== CART FUNCTIONALITY ====================
+    function updateCartBadge() {
+        const cartCount = parseInt(localStorage.getItem('cartCount') || '0');
+        const badge = document.getElementById('cartBadge');
+        if (badge) {
+            badge.textContent = cartCount;
+            badge.style.display = cartCount > 0 ? 'flex' : 'none';
+        }
+    }
+
+    // ==================== MOBILE MENU ====================
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuClose = document.getElementById('mobileMenuClose');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+
+    if (mobileMenuToggle) {
+        mobileMenuToggle.addEventListener('click', function() {
+            mobileMenu.classList.add('active');
+            mobileOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+    }
+
+    if (mobileMenuClose) {
+        mobileMenuClose.addEventListener('click', function() {
+            mobileMenu.classList.remove('active');
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+    }
+
+    if (mobileOverlay) {
+        mobileOverlay.addEventListener('click', function() {
+            mobileMenu.classList.remove('active');
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+    }
+
+    // Close mobile menu when clicking links
+    document.querySelectorAll('.mobile-menu-links a').forEach(link => {
+        link.addEventListener('click', function() {
+            mobileMenu.classList.remove('active');
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+    });
+
+    // ==================== ACCOUNT DROPDOWN ====================
+    const accountBtn = document.getElementById('accountBtn');
+    const accountDropdown = document.getElementById('accountDropdown');
+
+    if (accountBtn && accountDropdown) {
+        accountBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            accountDropdown.classList.toggle('active');
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!accountBtn.contains(e.target) && !accountDropdown.contains(e.target)) {
+                accountDropdown.classList.remove('active');
+            }
+        });
+
+        accountDropdown.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+    }
+
+    // ==================== SCROLL TO TOP ====================
+    const scrollToTopBtn = document.getElementById('scrollToTop');
+
+    window.addEventListener('scroll', function() {
+        if (scrollToTopBtn) {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('visible');
+            } else {
+                scrollToTopBtn.classList.remove('visible');
+            }
+        }
+    });
+
+    if (scrollToTopBtn) {
+        scrollToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+
+    // ==================== TOAST NOTIFICATIONS ====================
+    function showToast(message, type = 'success') {
+        const toastContainer = document.getElementById('toastContainer');
+        if (!toastContainer) return;
+
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.textContent = message;
+        toastContainer.appendChild(toast);
+
+        setTimeout(() => {
+            toast.remove();
+        }, 3000);
+    }
+
+    // ==================== SCROLL ANIMATIONS ====================
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in-up').forEach(el => {
+        observer.observe(el);
+    });
+
+    // ==================== SMOOTH SCROLLING ====================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                if (accountDropdown) accountDropdown.classList.remove('active');
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // ==================== INITIALIZE ====================
+    document.addEventListener('DOMContentLoaded', function() {
+        updateCartBadge();
+    });
+
+    console.log('✅ Temmys Scent enhanced features loaded!');
+</script>
+
+</body>
+</html>

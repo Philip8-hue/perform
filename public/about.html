@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Temmys Scent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Archivo:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1612;
+            --secondary: #d4af37;
+            --accent: #8b7355;
+            --light: #f8f6f1;
+            --mid: #e8e4dc;
+            --text: #2c2620;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Archivo', sans-serif;
+            color: var(--text);
+            background: var(--light);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(248, 246, 241, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--mid);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: var(--primary);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-icons button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text);
+            transition: color 0.3s;
+            padding: 0.5rem;
+        }
+
+        .nav-icons button:hover {
+            color: var(--secondary);
+        }
+
+        .nav-icons button svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 90px;
+            height: 60vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--mid) 0%, var(--light) 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+            opacity: 0.1;
+            right: -200px;
+            top: -200px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-30px, 30px); }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+            width: 100%;
+        }
+
+        .hero-content h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 300;
+            line-height: 1.2;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--accent);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        .content-section {
+            margin-bottom: 6rem;
+        }
+
+        .section-header {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .content-text p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .content-image {
+            height: 400px;
+            background: linear-gradient(45deg, var(--accent) 0%, var(--secondary) 100%);
+            opacity: 0.3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            border: 1px solid var(--mid);
+        }
+
+        /* Values Section */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .value-card {
+            background: white;
+            padding: 2rem;
+            border: 1px solid var(--mid);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .value-card:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .value-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1.5rem;
+            background: var(--secondary);
+            opacity: 0.15;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .value-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .value-card p {
+            color: var(--accent);
+            line-height: 1.6;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .team-member {
+            background: white;
+            padding: 2rem;
+            border: 1px solid var(--mid);
+            text-align: center;
+        }
+
+        .member-image {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+            opacity: 0.3;
+            border-radius: 50%;
+        }
+
+        .team-member h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .team-member p {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .team-member .bio {
+            color: var(--accent);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--primary);
+            color: var(--light);
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-top: 6rem;
+        }
+
+        .cta-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--secondary);
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text);
+            color: var(--mid);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: var(--mid);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(248, 246, 241, 0.1);
+            text-align: center;
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="perfume.html" class="logo">Temmys Scent</a>
+            <ul class="nav-links">
+                <li><a href="perfume.html#shop">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="account.html">Account</a></li>
+            </ul>
+            <div class="nav-icons">
+                <button onclick="document.location.href='cart.html'" aria-label="Cart">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>About Temmys Scent</h1>
+            <p>Curating the world's finest luxury fragrances since 2005</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="about-container">
+        <!-- Our Story -->
+        <div class="content-section">
+            <div class="content-grid">
+                <div class="content-text">
+                    <h2 class="section-header">Our Story</h2>
+                    <p>
+                        Founded in 2005, Temmys Scent began with a simple mission: to bring the world's finest luxury fragrances to discerning customers. What started as a passion for exceptional scents has evolved into a trusted platform for fragrance enthusiasts who demand authenticity and quality.
+                    </p>
+                    <p>
+                        We don't create fragrances—we curate them. Our expert team carefully selects each fragrance from the world's most prestigious perfume houses, sourcing only the authentic, luxury scents that meet our exacting standards. We believe that scent is a language of emotion, and we're dedicated to helping you find the perfect fragrance that speaks to your soul.
+                    </p>
+                </div>
+                <div class="content-image">[Our Story Image]</div>
+            </div>
+        </div>
+
+        <!-- Our Values -->
+        <div class="content-section">
+            <h2 class="section-header">Our Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">✓</div>
+                    <h3>Authenticity</h3>
+                    <p>We source only authentic fragrances from authorized distributors and genuine brand partners, ensuring 100% legitimacy in every bottle.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">♻</div>
+                    <h3>Sustainability</h3>
+                    <p>We're committed to environmental responsibility through eco-friendly packaging and supporting sustainable brand partnerships.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">❤</div>
+                    <h3>Expertise</h3>
+                    <p>Our fragrance specialists bring years of experience to help you navigate the world of luxury scents and find your perfect match.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🎯</div>
+                    <h3>Customer Service</h3>
+                    <p>We provide exceptional service, from personalized recommendations to seamless delivery, ensuring your fragrance journey is perfect.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Our Team -->
+        <div class="content-section">
+            <h2 class="section-header">Our Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-image"></div>
+                    <h3>Sarah Chen</h3>
+                    <p>Fragrance Curator</p>
+                    <p class="bio">With 20+ years of industry experience, Sarah curates our collection and ensures every fragrance meets our exacting standards.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-image"></div>
+                    <h3>Marcus Rodriguez</h3>
+                    <p>Sourcing Director</p>
+                    <p class="bio">Marcus manages our relationships with the world's top perfume houses and authorized distributors, securing the finest fragrances.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-image"></div>
+                    <h3>Elena Müller</h3>
+                    <p>Brand Director</p>
+                    <p class="bio">Elena oversees our brand vision and customer experience, ensuring every interaction reflects our values.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sustainability Section -->
+        <div class="content-section">
+            <div class="content-grid">
+                <div class="content-image">[Sustainability Image]</div>
+                <div class="content-text">
+                    <h2 class="section-header">Our Commitment</h2>
+                    <p>
+                        At Temmys Scent, we believe that luxury and responsibility go hand in hand. We're committed to sourcing from ethical, sustainable brands while delivering exceptional fragrances to our customers.
+                    </p>
+                    <p>
+                        From our eco-friendly packaging to our partnership with brands that prioritize sustainability, every decision we make considers its impact. We work exclusively with perfume houses that share our values and commitment to environmental and social responsibility.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+        <h2>Ready to Discover Your Scent?</h2>
+        <p>Explore our collection and find the fragrance that speaks to you</p>
+        <a href="perfume.html" class="cta-button">Shop Now</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>MY PROFILE</h4>
+                <ul>
+                    <li><a href="account.html">My Account</a></li>
+                    <li><a href="account.html">Order History</a></li>
+                    <li><a href="cart.html">My Cart</a></li>
+                    <li><a href="search.html">Advanced Search</a></li>
+                    <li><a href="checkout.html">Checkout</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>INFORMATION</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="delivery.html">Delivery Information</a></li>
+                    <li><a href="fragrance-facts.html">Fragrance Facts</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Temmys Scent All rights reserved.</p>
+        </div>
+    </footer>
+<!-- SHARED ENHANCED FEATURES FOR ALL PAGES -->
+
+<!-- Enhanced Navigation CSS -->
+<style>
+    /* Mobile Menu */
+    .mobile-menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--text);
+    }
+
+    .mobile-menu {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100%;
+        background: var(--light);
+        z-index: 9999;
+        transition: left 0.3s ease;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    }
+
+    .mobile-menu.active {
+        left: 0;
+    }
+
+    .mobile-menu-header {
+        padding: 2rem;
+        border-bottom: 1px solid var(--mid);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .mobile-menu-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--text);
+    }
+
+    .mobile-menu-links {
+        list-style: none;
+        padding: 1rem 0;
+    }
+
+    .mobile-menu-links li {
+        border-bottom: 1px solid var(--mid);
+    }
+
+    .mobile-menu-links a {
+        display: block;
+        padding: 1rem 2rem;
+        color: var(--text);
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+
+    .mobile-menu-links a:hover {
+        background: var(--mid);
+        padding-left: 2.5rem;
+    }
+
+    .mobile-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(26, 22, 18, 0.5);
+        z-index: 9998;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s;
+    }
+
+    .mobile-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Cart Badge */
+    .cart-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: var(--secondary);
+        color: var(--primary);
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        font-size: 0.7rem;
+        font-weight: bold;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    /* Account Dropdown */
+    .account-dropdown {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        margin-top: 1rem;
+        background: var(--light);
+        border: 1px solid var(--mid);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        min-width: 200px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s;
+        z-index: 1001;
+    }
+
+    .account-dropdown.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .account-dropdown a {
+        display: block;
+        padding: 1rem 1.5rem;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: all 0.3s;
+        border-bottom: 1px solid var(--mid);
+    }
+
+    .account-dropdown a:last-child {
+        border-bottom: none;
+    }
+
+    .account-dropdown a:hover {
+        background: var(--mid);
+        color: var(--secondary);
+        padding-left: 2rem;
+    }
+
+    /* Scroll to Top Button */
+    .scroll-to-top {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        width: 50px;
+        height: 50px;
+        background: var(--primary);
+        color: var(--light);
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s;
+        z-index: 999;
+    }
+
+    .scroll-to-top.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .scroll-to-top:hover {
+        background: var(--secondary);
+        color: var(--primary);
+        transform: translateY(-5px);
+    }
+
+    .scroll-to-top svg {
+        width: 24px;
+        height: 24px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+    }
+
+    /* Toast Notifications */
+    .toast-container {
+        position: fixed;
+        top: 100px;
+        right: 2rem;
+        z-index: 9998;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .toast {
+        background: var(--primary);
+        color: var(--light);
+        padding: 1rem 1.5rem;
+        border-radius: 4px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        min-width: 300px;
+        animation: slideInRight 0.3s ease, slideOutRight 0.3s ease 2.7s;
+    }
+
+    .toast.success {
+        background: #2d5f2e;
+    }
+
+    .toast.error {
+        background: #c44;
+    }
+
+    @keyframes slideInRight {
+        from {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideOutRight {
+        from {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+    }
+
+    /* Fade in animations */
+    .fade-in-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+        .mobile-menu-toggle {
+            display: block;
+        }
+
+        .nav-links {
+            display: none;
+        }
+
+        .toast {
+            min-width: 250px;
+        }
+
+        .toast-container {
+            right: 1rem;
+            left: 1rem;
+        }
+    }
+</style>
+
+<!-- Enhanced Navigation & Features JavaScript -->
+<script>
+    // ==================== CART FUNCTIONALITY ====================
+    function updateCartBadge() {
+        const cartCount = parseInt(localStorage.getItem('cartCount') || '0');
+        const badge = document.getElementById('cartBadge');
+        if (badge) {
+            badge.textContent = cartCount;
+            badge.style.display = cartCount > 0 ? 'flex' : 'none';
+        }
+    }
+
+    // ==================== MOBILE MENU ====================
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuClose = document.getElementById('mobileMenuClose');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+
+    if (mobileMenuToggle) {
+        mobileMenuToggle.addEventListener('click', function() {
+            mobileMenu.classList.add('active');
+            mobileOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+    }
+
+    if (mobileMenuClose) {
+        mobileMenuClose.addEventListener('click', function() {
+            mobileMenu.classList.remove('active');
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+    }
+
+    if (mobileOverlay) {
+        mobileOverlay.addEventListener('click', function() {
+            mobileMenu.classList.remove('active');
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+    }
+
+    // Close mobile menu when clicking links
+    document.querySelectorAll('.mobile-menu-links a').forEach(link => {
+        link.addEventListener('click', function() {
+            mobileMenu.classList.remove('active');
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+    });
+
+    // ==================== ACCOUNT DROPDOWN ====================
+    const accountBtn = document.getElementById('accountBtn');
+    const accountDropdown = document.getElementById('accountDropdown');
+
+    if (accountBtn && accountDropdown) {
+        accountBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            accountDropdown.classList.toggle('active');
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!accountBtn.contains(e.target) && !accountDropdown.contains(e.target)) {
+                accountDropdown.classList.remove('active');
+            }
+        });
+
+        accountDropdown.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+    }
+
+    // ==================== SCROLL TO TOP ====================
+    const scrollToTopBtn = document.getElementById('scrollToTop');
+
+    window.addEventListener('scroll', function() {
+        if (scrollToTopBtn) {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('visible');
+            } else {
+                scrollToTopBtn.classList.remove('visible');
+            }
+        }
+    });
+
+    if (scrollToTopBtn) {
+        scrollToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+
+    // ==================== TOAST NOTIFICATIONS ====================
+    function showToast(message, type = 'success') {
+        const toastContainer = document.getElementById('toastContainer');
+        if (!toastContainer) return;
+
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.textContent = message;
+        toastContainer.appendChild(toast);
+
+        setTimeout(() => {
+            toast.remove();
+        }, 3000);
+    }
+
+    // ==================== SCROLL ANIMATIONS ====================
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in-up').forEach(el => {
+        observer.observe(el);
+    });
+
+    // ==================== SMOOTH SCROLLING ====================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                if (accountDropdown) accountDropdown.classList.remove('active');
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // ==================== INITIALIZE ====================
+    document.addEventListener('DOMContentLoaded', function() {
+        updateCartBadge();
+    });
+
+    console.log('✅ Temmys Scent enhanced features loaded!');
+</script>
+
+</body>
+</html>

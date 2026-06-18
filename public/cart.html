@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Temmys Scent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Archivo:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1612;
+            --secondary: #d4af37;
+            --accent: #8b7355;
+            --light: #f8f6f1;
+            --mid: #e8e4dc;
+            --text: #2c2620;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Archivo', sans-serif;
+            color: var(--text);
+            background: var(--light);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(248, 246, 241, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--mid);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: var(--primary);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: var(--primary);
+            color: var(--light);
+        }
+
+        /* Main Content */
+        .cart-container {
+            max-width: 1400px;
+            margin: 120px auto 4rem;
+            padding: 0 2rem;
+        }
+
+        .page-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        .cart-sections {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        .cart-items, .cart-summary {
+            background: white;
+            padding: 2rem;
+            border: 1px solid var(--mid);
+        }
+
+        .section-header {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--mid);
+            color: var(--primary);
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            gap: 1.5rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--mid);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-image {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+            opacity: 0.3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            color: var(--primary);
+        }
+
+        .item-details h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .item-category {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .item-price {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .quantity-controls button {
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .quantity-controls button:hover {
+            background: var(--primary);
+            color: var(--light);
+        }
+
+        .quantity-controls span {
+            min-width: 30px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .item-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #c44;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: underline;
+            transition: color 0.3s;
+        }
+
+        .remove-btn:hover {
+            color: #a00;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--accent);
+        }
+
+        .empty-cart svg {
+            width: 80px;
+            height: 80px;
+            stroke: var(--accent);
+            opacity: 0.3;
+            margin-bottom: 1.5rem;
+        }
+
+        .empty-cart h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .empty-cart a {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .empty-cart a:hover {
+            background: var(--secondary);
+            color: var(--primary);
+        }
+
+        /* Cart Summary */
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--mid);
+        }
+
+        .summary-row.total {
+            font-size: 1.3rem;
+            font-weight: 500;
+            border-top: 2px solid var(--primary);
+            border-bottom: none;
+            padding-top: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--primary);
+            color: var(--light);
+            border: none;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1.5rem;
+        }
+
+        .checkout-btn:hover {
+            background: var(--secondary);
+            color: var(--primary);
+        }
+
+        /* Recently Viewed Section */
+        .recently-viewed-section {
+            margin-top: 4rem;
+        }
+
+        .recently-viewed-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .recently-viewed-item {
+            background: white;
+            padding: 1.5rem;
+            border: 1px solid var(--mid);
+            transition: all 0.3s;
+        }
+
+        .recently-viewed-item:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .recently-viewed-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+            opacity: 0.3;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+
+        .recently-viewed-item h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .recently-viewed-item .item-price {
+            margin-bottom: 1rem;
+        }
+
+        .recently-viewed-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .recently-viewed-btn:hover {
+            background: var(--primary);
+            color: var(--light);
+        }
+
+        @media (max-width: 1024px) {
+            .cart-sections {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-item {
+                grid-template-columns: 100px 1fr;
+            }
+
+            .item-actions {
+                grid-column: 2;
+                flex-direction: row;
+                justify-content: flex-end;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .cart-item {
+                grid-template-columns: 1fr;
+            }
+
+            .item-image {
+                width: 100%;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="perfume.html" class="logo">Temmys Scent</a>
+            <a href="perfume.html" class="back-btn">
+                <span>←</span> Continue Shopping
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Cart Container -->
+    <div class="cart-container">
+        <h1 class="page-title">Shopping Cart</h1>
+
+        <div class="cart-sections">
+            <!-- Cart Items -->
+            <div class="cart-items">
+                <h2 class="section-header">Your Items</h2>
+                <div id="cartItemsContainer">
+                    <!-- Sample Cart Items (these will be dynamic) -->
+                    <div class="cart-item">
+                        <div class="item-image">[Image]</div>
+                        <div class="item-details">
+                            <div class="item-category">Eau de Parfum</div>
+                            <h3>Midnight Rose</h3>
+                            <div class="item-price">$120</div>
+                            <div class="quantity-controls">
+                                <button onclick="decreaseQty(this)">-</button>
+                                <span class="quantity">1</span>
+                                <button onclick="increaseQty(this)">+</button>
+                            </div>
+                        </div>
+                        <div class="item-actions">
+                            <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+                        </div>
+                    </div>
+
+                    <div class="cart-item">
+                        <div class="item-image">[Image]</div>
+                        <div class="item-details">
+                            <div class="item-category">Eau de Toilette</div>
+                            <h3>Ocean Breeze</h3>
+                            <div class="item-price">$95</div>
+                            <div class="quantity-controls">
+                                <button onclick="decreaseQty(this)">-</button>
+                                <span class="quantity">2</span>
+                                <button onclick="increaseQty(this)">+</button>
+                            </div>
+                        </div>
+                        <div class="item-actions">
+                            <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="cart-summary">
+                <h2 class="section-header">Order Summary</h2>
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$310</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping:</span>
+                    <span id="shipping">Free</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax:</span>
+                    <span id="tax">$24.80</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="total">$334.80</span>
+                </div>
+                <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Checkout</button>
+            </div>
+        </div>
+
+        <!-- Recently Viewed -->
+        <div class="recently-viewed-section">
+            <h2 class="section-header">Recently Viewed</h2>
+            <div class="recently-viewed-grid" id="recentlyViewedGrid">
+                <div class="recently-viewed-item" data-name="Amber Woods" data-price="135" data-category="Eau de Parfum">
+                    <div class="recently-viewed-image">[Image]</div>
+                    <h3>Amber Woods</h3>
+                    <div class="item-category">Eau de Parfum</div>
+                    <div class="item-price">$135</div>
+                    <button class="recently-viewed-btn" onclick="addRecentToCart(this)">Add to Cart</button>
+                </div>
+
+                <div class="recently-viewed-item" data-name="Citrus Bloom" data-price="85" data-category="Eau de Cologne">
+                    <div class="recently-viewed-image">[Image]</div>
+                    <h3>Citrus Bloom</h3>
+                    <div class="item-category">Eau de Cologne</div>
+                    <div class="item-price">$85</div>
+                    <button class="recently-viewed-btn" onclick="addRecentToCart(this)">Add to Cart</button>
+                </div>
+
+                <div class="recently-viewed-item" data-name="Velvet Musk" data-price="125" data-category="Eau de Parfum">
+                    <div class="recently-viewed-image">[Image]</div>
+                    <h3>Velvet Musk</h3>
+                    <div class="item-category">Eau de Parfum</div>
+                    <div class="item-price">$125</div>
+                    <button class="recently-viewed-btn" onclick="addRecentToCart(this)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State Variables
+        let currentUser = null;
+        let cartItems = [];
+        let cartCount = 0;
+
+        // Check user session
+        async function checkAuth() {
+            try {
+                const res = await fetch('/api/auth/status');
+                const data = await res.json();
+                if (data.loggedIn) {
+                    currentUser = data.user;
+                }
+            } catch (err) {
+                console.error('Auth check error:', err);
+            }
+            await loadCartData();
+        }
+
+        // Load cart items from API (if logged in) or LocalStorage (if guest)
+        async function loadCartData() {
+            if (currentUser) {
+                try {
+                    const res = await fetch('/api/cart');
+                    if (res.status === 401) {
+                        // fallback to guest
+                        loadGuestCart();
+                    } else {
+                        cartItems = await res.json();
+                        cartCount = cartItems.reduce((acc, curr) => acc + curr.quantity, 0);
+                    }
+                } catch (err) {
+                    console.error('Failed to fetch API cart:', err);
+                    loadGuestCart();
+                }
+            } else {
+                loadGuestCart();
+            }
+            renderCartItems();
+        }
+
+        function loadGuestCart() {
+            cartItems = JSON.parse(localStorage.getItem('cartItems') || '[]');
+            cartCount = parseInt(localStorage.getItem('cartCount') || '0');
+        }
+
+        // Render cart items dynamically
+        function renderCartItems() {
+            const container = document.getElementById('cartItemsContainer');
+            
+            if (cartItems.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <h3>Your cart is empty</h3>
+                        <p>Add some beautiful fragrances to get started!</p>
+                        <a href="perfume.html">Browse Collection</a>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cartItems.map((item, index) => {
+                const price = typeof item.price === 'number' ? item.price : parseFloat(item.price);
+                const name = item.name;
+                const id = currentUser ? item.product_id : item.product_id;
+                const category = item.category || 'Eau de Parfum';
+                const imageUrl = item.image_url || '';
+                
+                return `
+                    <div class="cart-item" data-id="${id}" data-name="${name}" data-price="${price}">
+                        <div class="item-image" style="background-image: url('${imageUrl}'); background-size: cover; background-position: center; opacity: 1;">
+                            ${!imageUrl ? '[Image]' : ''}
+                        </div>
+                        <div class="item-details">
+                            <div class="item-category">${category}</div>
+                            <h3>${name}</h3>
+                            <div class="item-price">$${price.toFixed(2)}</div>
+                            <div class="quantity-controls">
+                                <button onclick="decreaseQty(${id}, '${name}', ${price})">-</button>
+                                <span class="quantity">${item.quantity}</span>
+                                <button onclick="increaseQty(${id}, '${name}', ${price})">+</button>
+                            </div>
+                        </div>
+                        <div class="item-actions">
+                            <button class="remove-btn" onclick="removeItem(${id}, '${name}')">Remove</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            updateCartTotals();
+        }
+
+        // Quantity Controls
+        async function increaseQty(id, name, price) {
+            if (currentUser) {
+                try {
+                    const res = await fetch('/api/cart', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ productId: id, quantity: 1 })
+                    });
+                    if (res.ok) await loadCartData();
+                } catch (err) {
+                    console.error('Error increasing qty:', err);
+                }
+            } else {
+                const item = cartItems.find(i => i.product_id === id);
+                if (item) {
+                    item.quantity++;
+                    cartCount++;
+                    saveLocalCart();
+                    renderCartItems();
+                }
+            }
+        }
+
+        async function decreaseQty(id, name, price) {
+            if (currentUser) {
+                try {
+                    const res = await fetch('/api/cart', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ productId: id, quantity: -1 })
+                    });
+                    if (res.ok) await loadCartData();
+                } catch (err) {
+                    console.error('Error decreasing qty:', err);
+                }
+            } else {
+                const item = cartItems.find(i => i.product_id === id);
+                if (item && item.quantity > 1) {
+                    item.quantity--;
+                    cartCount--;
+                    saveLocalCart();
+                    renderCartItems();
+                }
+            }
+        }
+
+        // Remove Item
+        async function removeItem(id, name) {
+            if (confirm(`Remove ${name} from cart?`)) {
+                if (currentUser) {
+                    try {
+                        const res = await fetch(`/api/cart/${id}`, { method: 'DELETE' });
+                        if (res.ok) await loadCartData();
+                    } catch (err) {
+                        console.error('Error removing item:', err);
+                    }
+                } else {
+                    cartItems = cartItems.filter(i => i.product_id !== id);
+                    cartCount = cartItems.reduce((acc, curr) => acc + curr.quantity, 0);
+                    saveLocalCart();
+                    renderCartItems();
+                }
+            }
+        }
+
+        // Update Cart Totals
+        function updateCartTotals() {
+            let subtotal = 0;
+            cartItems.forEach(item => {
+                const price = typeof item.price === 'number' ? item.price : parseFloat(item.price);
+                subtotal += price * item.quantity;
+            });
+
+            const shipping = subtotal > 100 || subtotal === 0 ? 0 : 15;
+            const shippingText = shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`;
+            const tax = subtotal * 0.08; // 8% tax
+            const total = subtotal + shipping + tax;
+
+            document.getElementById('subtotal').textContent = '$' + subtotal.toFixed(2);
+            document.getElementById('shipping').textContent = shippingText;
+            document.getElementById('tax').textContent = '$' + tax.toFixed(2);
+            document.getElementById('total').textContent = '$' + total.toFixed(2);
+        }
+
+        // Save local cart helpers
+        function saveLocalCart() {
+            localStorage.setItem('cartItems', JSON.stringify(cartItems));
+            localStorage.setItem('cartCount', cartCount);
+        }
+
+        // Load recently viewed items
+        function loadRecentlyViewed() {
+            const recentlyViewed = JSON.parse(localStorage.getItem('recentlyViewed') || '[]');
+            const fallbackWishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+            const sourceItems = recentlyViewed.length > 0 ? recentlyViewed : fallbackWishlist;
+            const grid = document.getElementById('recentlyViewedGrid');
+
+            if (sourceItems.length > 0) {
+                grid.innerHTML = sourceItems.map(item => {
+                    const price = typeof item.price === 'number' ? item.price : parseFloat(item.price || '0');
+                    return `
+                        <div class="recently-viewed-item" data-id="${item.product_id}" data-name="${item.name}" data-price="${price}">
+                            <div class="recently-viewed-image">[Image]</div>
+                            <h3>${item.name}</h3>
+                            <div class="item-category">Eau de Parfum</div>
+                            <div class="item-price">$${price.toFixed(2)}</div>
+                            <button class="recently-viewed-btn" onclick="addRecentToCart(${item.product_id}, '${item.name}', ${price}, this)">Add to Cart</button>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // Add from recently viewed
+        async function addRecentToCart(id, name, price, button) {
+            if (currentUser) {
+                try {
+                    await fetch('/api/cart', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ productId: id, quantity: 1 })
+                    });
+                    await loadCartData();
+                } catch (err) {
+                    console.error('Error adding recent item:', err);
+                }
+            } else {
+                const existing = cartItems.find(i => i.product_id === id);
+                if (existing) {
+                    existing.quantity++;
+                } else {
+                    cartItems.push({ product_id: id, name: name, price: price, quantity: 1 });
+                }
+                cartCount++;
+                saveLocalCart();
+                renderCartItems();
+            }
+
+            button.textContent = 'Added!';
+            button.style.background = 'var(--secondary)';
+            button.style.color = 'var(--primary)';
+
+            setTimeout(() => {
+                button.textContent = 'Add to Cart';
+                button.style.background = '';
+                button.style.color = '';
+            }, 2000);
+        }
+
+        // Proceed to Checkout
+        function proceedToCheckout() {
+            if (cartItems.length === 0) {
+                alert('Your cart is empty.');
+                return;
+            }
+            if (!currentUser) {
+                alert('Please login or register to complete checkout.');
+                window.location.href = 'account.html?redirect=checkout.html';
+                return;
+            }
+            window.location.href = 'checkout.html';
+        }
+
+        // Smooth scroll animations trigger
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.cart-item, .recently-viewed-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.5s ease';
+            observer.observe(el);
+        });
+
+        // Initialize
+        checkAuth();
+        loadRecentlyViewed();
+
+        // Global exports
+        window.increaseQty = increaseQty;
+        window.decreaseQty = decreaseQty;
+        window.removeItem = removeItem;
+        window.addRecentToCart = addRecentToCart;
+        window.proceedToCheckout = proceedToCheckout;
+
+        console.log('🛒 Cart loaded with', cartItems.length, 'items');
+    </script>
+</body>
+</html>
